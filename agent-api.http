@@ -1,0 +1,21 @@
+@token = <add access token>
+@endpoint = https://my-foundry.services.ai.azure.com/api/projects/my-project
+@agent_name = your agent name
+
+#------------------------------------------------------------------
+### Get agent
+#------------------------------------------------------------------
+GET {{endpoint}}/agents/{{agent_name}}?api-version=v1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+#------------------------------------------------------------------
+### Invoke agent
+#------------------------------------------------------------------
+POST {{endpoint}}/agents/{{agent_name}}/endpoint/protocols/openai/responses?api-version=v1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "input": [ {"role": "user", "content": "Tell me a one line story"} ]
+}
